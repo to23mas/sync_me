@@ -1,0 +1,5 @@
+    pub fn putChar(row: usize, col: usize, char: u8) std.BoundedArray(u8, 16) {
+        var buf: std.BoundedArray(u8, 16) = .{};
+        buf.writer().print(PutChar, .{ row, col, char }) catch unreachable;
+        return buf;
+    }

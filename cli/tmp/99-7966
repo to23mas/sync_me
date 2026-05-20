@@ -1,0 +1,15 @@
+    const stdin = std.io.getStdIn();
+    const original_termios = try std.posix.tcgetattr(stdin.handle);
+    var raw = original_termios;
+    raw.lflag.ECHO = false;
+    raw.lflag.ICANON = false;
+    raw.cc[@intFromEnum(std.posix.V.MIN)] = 1;
+    raw.cc[@intFromEnum(std.posix.V.TIME)] = 0;
+    try std.posix.tcsetattr(stdin.handle, .FLUSH, raw);
+    defer std.posix.tcsetattr(stdin.handle, .FLUSH, original_termios) catch {};
+
+    var input_buf: [1]u8 = undefined;
+    while (true) {
+        const bytes_read = try stdin.read(&input_buf);
+        if (bytes_read == 0 or input_buf[0] == 0x1b) break;
+    }

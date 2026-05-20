@@ -1,0 +1,2 @@
+    try stdout.print("c: xpixel={d} ypixel={d}\n", .{ ws_c.ws_xpixel, ws_c.ws_ypixel });
+

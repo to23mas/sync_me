@@ -1,0 +1,1 @@
+        try stdout.print("\x1b[1;{}H{}", .{col, col % 10});

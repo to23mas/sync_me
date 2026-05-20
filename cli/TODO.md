@@ -1,0 +1,1 @@
+- fractial sizing (this will help bug with ressizing several windows at time)

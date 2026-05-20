@@ -1,0 +1,55 @@
+    try term.clearScreen();
+
+    const rows = ws_c.ws_row;
+    const cols = ws_c.ws_col;
+
+    var top: usize = 1;
+    var bottom: usize = rows;
+    var left: usize = 1;
+    var right: usize = cols;
+
+    while (top <= bottom and left <= right) {
+        // Top row: left → right
+        for (left..right + 1) |col| {
+            try stdout.print("\x1b[{};{}HX", .{ top, col });
+            try stdout.flush();
+            std.Thread.sleep(5_000_000);
+        }
+        top += 1;
+        if (top > bottom) break;
+
+        // Right column: top → bottom
+        for (top..bottom + 1) |row| {
+            try stdout.print("\x1b[{};{}HX", .{ row, right });
+            try stdout.flush();
+            std.Thread.sleep(5_000_000);
+        }
+        right -= 1;
+        if (left > right) break;
+
+        // Bottom row: right → left
+        {
+            var col = right + 1;
+            while (col > left) {
+                col -= 1;
+                try stdout.print("\x1b[{};{}HX", .{ bottom, col });
+                try stdout.flush();
+                std.Thread.sleep(5_000_000);
+            }
+        }
+        bottom -= 1;
+        if (top > bottom) break;
+
+        // Left column: bottom → top
+        {
+            var row = bottom + 1;
+            while (row > top) {
+                row -= 1;
+                try stdout.print("\x1b[{};{}HX", .{ row, left });
+                try stdout.flush();
+                std.Thread.sleep(5_000_000);
+            }
+        }
+        left += 1;
+    }
+

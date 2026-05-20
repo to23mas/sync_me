@@ -1,0 +1,58 @@
+<Context>
+You receive a selection in neovim that you need to replace with new code.
+The selection's contents may contain notes, incorporate the notes every time if there are some.
+consider the context of the selection and what you are suppose to be implementing
+<SELECTION_LOCATION>
+range(point(18,1),point(20,6))
+</SELECTION_LOCATION>
+<SELECTION_CONTENT>
+    while (true) {
+
+    }
+</SELECTION_CONTENT>
+<FILE_CONTAINING_SELECTION>
+const std = @import("std");
+
+const EscapeCodes = struct {
+    const PutChar = "\x1b[{};{}H{s}\n";
+};
+
+pub fn main() !void {
+    var stdout_buffer: [1024]u8 = undefined;
+    var stdout_writer = std.fs.File.stdout().writer(&stdout_buffer);
+
+    const stdout = &stdout_writer.interface;
+
+    {
+        try stdout.print(EscapeCodes.PutChar, .{1, 1, "X"});
+        defer stdout.flush() catch {};
+    }
+
+    while (true) {
+
+    }
+}
+
+</FILE_CONTAINING_SELECTION>
+
+</Context>
+<Prompt>
+Programming language: zig. Scan for user input. until ESC is pressed then exit the loop.
+</Prompt>
+
+<Location><File>/home/soleus/programming/personal/sync_me/src/main.zig</File><Function>range(point(18,1),point(20,6))</Function></Location>
+<FunctionText>    while (true) {
+
+    }</FunctionText>
+<TEMP_FILE>./tmp/99-7966</TEMP_FILE>
+<MustObey>
+NEVER alter any file other than TEMP_FILE.
+never provide the requested changes as conversational output. Return only the code.
+ONLY provide requested changes by writing the change to TEMP_FILE
+
+never attempt to read TEMP_FILE.
+It is purely for output.
+Previous contents, which may not exist, can be written over without worry
+After writing TEMP_FILE once you should be done.  Be done and end the session.
+
+</MustObey>
